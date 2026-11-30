@@ -60,7 +60,7 @@ def modifica_contatto(request,pk):
         form = FormContatto(instance=contatto) #Al costruttore del form passo il contatto prelevato dal db
     if request.method == "POST": #seconda chiamata post per modificare il contatto
         form=FormContatto(request.POST, instance=contatto)
-        if form.is_valide():
+        if form.is_valid():
             form.save()
             return redirect('forms_app:lista_contatti') #Url che reindirizza a lista_contatti.html
     context={'form':form,'contatto':contatto}
@@ -73,4 +73,4 @@ def elimina_contatto(request,pk):
         contatto.delete() #elimina il contatto
         return redirect('forms_app:lista_contatti')
     context={'contatto':contatto}
-    return render(request,"forms_app/elimina_contatto.html",context),
+    return render(request,"forms_app/elimina_contatto.html",context)
